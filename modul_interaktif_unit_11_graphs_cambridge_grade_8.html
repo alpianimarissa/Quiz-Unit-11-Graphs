@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 11: Graphs — Cambridge Lower Secondary Mathematics Grade 8</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- KaTeX CSS & JS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {
+            delimiters: [
+                {left: '$$', right: '$$', display: true},
+                {left: '$', right: '$', display: false}
+            ],
+            throwOnError: false
+        });"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .katex-display {
+            margin: 0.5rem 0;
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Navbar Sticky -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-extrabold flex items-center justify-center shadow-sm">11</span>
+                <div>
+                    <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">Unit 11: Graphs</h1>
+                    <p class="text-[11px] sm:text-xs text-slate-500">Cambridge Grade 8 Mathematics</p>
+                </div>
+            </div>
+            <nav class="hidden md:flex items-center gap-1 text-xs font-semibold text-slate-600">
+                <a href="#tujuan" class="px-3 py-1.5 rounded-lg hover:bg-indigo-50 hover:text-indigo-700 transition">Tujuan</a>
+                <a href="#warmup" class="px-3 py-1.5 rounded-lg hover:bg-indigo-50 hover:text-indigo-700 transition">Warm-Up</a>
+                <a href="#nyata" class="px-3 py-1.5 rounded-lg hover:bg-indigo-50 hover:text-indigo-700 transition">Penerapan</a>
+                <a href="#materi" class="px-3 py-1.5 rounded-lg hover:bg-indigo-50 hover:text-indigo-700 transition">Materi</a>
+                <a href="#latihan" class="px-3 py-1.5 rounded-lg hover:bg-indigo-50 hover:text-indigo-700 transition">Latihan</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-14">
+
+        <!-- Hero Section -->
+        <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-violet-800 text-white p-6 sm:p-10 shadow-xl">
+            <div class="relative z-10 max-w-3xl space-y-4">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-indigo-100 text-xs font-semibold backdrop-blur-sm">
+                    📘 Cambridge Lower Secondary Mathematics • Stage 8
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                    Unit 11: Graphs (Grafik & Fungsi Linear)
+                </h2>
+                <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+                    Modul interaktif lengkap mencakup <strong>11.1 Functions</strong>, <strong>11.2 Plotting Graphs</strong>, <strong>11.3 Gradient and Intercept</strong> (termasuk hubungan dua garis &amp; cara mencari gradien), serta <strong>11.4 Interpreting Graphs</strong>.
+                </p>
+                <div class="flex flex-wrap gap-3 pt-2">
+                    <a href="#warmup" class="px-5 py-2.5 rounded-xl bg-white text-indigo-700 font-bold text-sm shadow-md hover:bg-indigo-50 transition">Mulai Warm-Up (8 Soal)</a>
+                    <a href="#materi" class="px-5 py-2.5 rounded-xl bg-indigo-500/40 text-white font-semibold text-sm border border-white/25 hover:bg-indigo-500/60 transition">Pelajari Materi</a>
+                </div>
+            </div>
+            <!-- Decorative grid -->
+            <svg class="absolute right-0 bottom-0 opacity-15 w-72 h-72 pointer-events-none" viewBox="0 0 200 200" fill="none">
+                <path d="M20 180L180 20M20 140L140 20M60 180L180 60" stroke="white" stroke-width="3"/>
+                <circle cx="100" cy="100" r="6" fill="white"/>
+                <circle cx="140" cy="60" r="6" fill="white"/>
+                <circle cx="60" cy="140" r="6" fill="white"/>
+            </svg>
+        </section>
+
+        <!-- 1. TUJUAN PEMBELAJARAN -->
+        <section id="tujuan" class="scroll-mt-20 space-y-5">
+            <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-sm">1</span>
+                <h3 class="text-2xl font-extrabold text-slate-900">Tujuan Pembelajaran</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex gap-3.5">
+                    <span class="text-emerald-600 font-bold text-lg">✓</span>
+                    <div>
+                        <h4 class="font-bold text-slate-900">11.1 Functions</h4>
+                        <p class="text-sm text-slate-600 mt-1">Memahami fungsi linear, menyusun rumus dari soal cerita, dan menghitung nilai keluaran (*output*).</p>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex gap-3.5">
+                    <span class="text-emerald-600 font-bold text-lg">✓</span>
+                    <div>
+                        <h4 class="font-bold text-slate-900">11.2 Plotting Graphs</h4>
+                        <p class="text-sm text-slate-600 mt-1">Membuat tabel nilai untuk persamaan garis lurus, memplot titik $(x, y)$, dan menarik garis lurus.</p>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex gap-3.5">
+                    <span class="text-emerald-600 font-bold text-lg">✓</span>
+                    <div>
+                        <h4 class="font-bold text-slate-900">11.3 Gradient &amp; Intercept</h4>
+                        <p class="text-sm text-slate-600 mt-1">Menentukan gradien ($m$) dari persamaan maupun dua titik, menemukan titik potong sumbu-$y$ ($c$), serta membedakan 4 jenis hubungan dua garis.</p>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex gap-3.5">
+                    <span class="text-emerald-600 font-bold text-lg">✓</span>
+                    <div>
+                        <h4 class="font-bold text-slate-900">11.4 Interpreting Graphs</h4>
+                        <p class="text-sm text-slate-600 mt-1">Membaca grafik kehidupan nyata (jarak-waktu, volume air, biaya sewa) dan memaknai titik potongnya.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. WARM-UP 8 SOAL -->
+        <section id="warmup" class="scroll-mt-20 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 font-bold flex items-center justify-center text-sm">2</span>
+                    <h3 class="text-2xl font-extrabold text-slate-900">Warm-Up (8 Soal Pemanasan)</h3>
+                </div>
+                <span id="warmup-score" class="text-xs font-bold px-3 py-1.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                    Skor: 0 / 8
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Soal 1 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Soal 1 • Substitusi</span>
+                        <p class="text-slate-800 font-medium mt-1">Jika $x = 4$, hitung nilai dari $3x + 5$.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <input id="w1" type="text" placeholder="Jawaban..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button onclick="checkWarmup(1, '17')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition">Cek</button>
+                    </div>
+                    <p id="f1" class="text-xs font-semibold hidden"></p>
+                </div>
+
+                <!-- Soal 2 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Soal 2 • Bilangan Negatif</span>
+                        <p class="text-slate-800 font-medium mt-1">Jika $x = -2$, hitung nilai dari $2x - 3$.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <input id="w2" type="text" placeholder="Jawaban..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button onclick="checkWarmup(2, '-7')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition">Cek</button>
+                    </div>
+                    <p id="f2" class="text-xs font-semibold hidden"></p>
+                </div>
+
+                <!-- Soal 3 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Soal 3 • Pengurangan</span>
+                        <p class="text-slate-800 font-medium mt-1">Jika $t = 5$, hitung nilai dari $24 - 2t$.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <input id="w3" type="text" placeholder="Jawaban..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button onclick="checkWarmup(3, '14')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition">Cek</button>
+                    </div>
+                    <p id="f3" class="text-xs font-semibold hidden"></p>
+                </div>
+
+                <!-- Soal 4 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Soal 4 • Mencari x</span>
+                        <p class="text-slate-800 font-medium mt-1">Nilai $x$ berapa yang membuat $2x = 18$?</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <input id="w4" type="text" placeholder="Jawaban..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button onclick="checkWarmup(4, '9')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition">Cek</button>
+                    </div>
+                    <p id="f4" class="text-xs font-semibold hidden"></p>
+                </div>
+
+                <!-- Soal 5 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Soal 5 • Persamaan Sederhana</span>
+                        <p class="text-slate-800 font-medium mt-1">Jika $y = 5 - x$ dan $x = -3$, maka $y = \dots$</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <input id="w5" type="text" placeholder="Jawaban..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button onclick="checkWarmup(5, '8')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition">Cek</button>
+                    </div>
+                    <p id="f5" class="text-xs font-semibold hidden"></p>
+                </div>
+
+                <!-- Soal 6 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Soal 6 • Koordinat</span>
+                        <p class="text-slate-800 font-medium mt-1">Titik $(0, 6)$ terletak pada sumbu apa? (ketik: <strong>x</strong> atau <strong>y</strong>)</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <input id="w6" type="text" placeholder="x atau y..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button onclick="checkWarmup(6, 'y')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition">Cek</button>
+                    </div>
+                    <p id="f6" class="text-xs font-semibold hidden"></p>
+                </div>
+
+                <!-- Soal 7 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Soal 7 • Pola Bilangan</span>
+                        <p class="text-slate-800 font-medium mt-1">Lanjutkan pola bilangan berikut: $10,\ 15,\ 20,\ 25,\ \dots$</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <input id="w7" type="text" placeholder="Jawaban..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button onclick="checkWarmup(7, '30')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition">Cek</button>
+                    </div>
+                    <p id="f7" class="text-xs font-semibold hidden"></p>
+                </div>
+
+                <!-- Soal 8 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Soal 8 • Konteks Biaya</span>
+                        <p class="text-slate-800 font-medium mt-1">Biaya kirim $\$10$ ditambah sewa $\$5$ per hari. Berapa total biaya untuk $3$ hari? (angka saja)</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <input id="w8" type="text" placeholder="Jawaban..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button onclick="checkWarmup(8, '25')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition">Cek</button>
+                    </div>
+                    <p id="f8" class="text-xs font-semibold hidden"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PENERAPAN NYATA -->
+        <section id="nyata" class="scroll-mt-20 space-y-5">
+            <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-sky-100 text-sky-700 font-bold flex items-center justify-center text-sm">3</span>
+                <h3 class="text-2xl font-extrabold text-slate-900">Penerapan di Kehidupan Nyata</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                    <div class="text-2xl">🚕</div>
+                    <h4 class="font-bold text-slate-900">Tarif Taksi &amp; Sewa Alat</h4>
+                    <p class="text-sm text-slate-600">Biaya awal (buka pintu) bertindak sebagai $y$-intercept ($c$), sedangkan tarif per kilometer adalah gradien ($m$).</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                    <div class="text-2xl">🚗</div>
+                    <h4 class="font-bold text-slate-900">Perjalanan &amp; Kecepatan</h4>
+                    <p class="text-sm text-slate-600">Grafik jarak terhadap waktu membantu membandingkan siapa yang lebih cepat (garis lebih curam) dan kapan dua orang bertemu (titik potong).</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                    <div class="text-2xl">💧</div>
+                    <h4 class="font-bold text-slate-900">Pengisian &amp; Pengurangan Air</h4>
+                    <p class="text-sm text-slate-600">Mengukur debit air masuk (gradien positif) atau pemakaian bensin/air setiap jam (gradien negatif).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. MATERI LENGKAP -->
+        <section id="materi" class="scroll-mt-20 space-y-8">
+            <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-sm">4</span>
+                <h3 class="text-2xl font-extrabold text-slate-900">Materi Lengkap &amp; Contoh Soal</h3>
+            </div>
+
+            <!-- 11.1 Functions -->
+            <article class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                    <h4 class="text-lg font-bold">11.1 Functions (Fungsi Linear)</h4>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white/10">Dasar</span>
+                </div>
+                <div class="p-6 sm:p-8 space-y-6">
+                    <p class="text-slate-700 leading-relaxed">
+                        <strong>Fungsi</strong> adalah aturan yang menghubungkan satu nilai masukan (<em>input</em>, biasanya $x$ atau $n$) dengan tepat satu nilai keluaran (<em>output</em>, biasanya $y$). Dalam soal cerita, fungsi linear sering terdiri dari dua bagian:
+                    </p>
+                    <div class="bg-indigo-50 border-l-4 border-indigo-600 p-4 rounded-r-xl">
+                        <p class="text-base font-bold text-indigo-900">$$\text{Total} = (\text{Laju perubahan} \times \text{Variabel}) + \text{Nilai awal}$$</p>
+                        <p class="text-sm text-slate-600 mt-1">Contoh: Biaya sewa $= (\text{Tarif per hari} \times \text{jumlah hari}) + \text{biaya kirim/deposit}$.</p>
+                    </div>
+                    <div class="border border-slate-200 rounded-xl p-5 bg-white">
+                        <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 mb-2">Contoh Soal (Ref: Worksheet 11.1 No. 5)</span>
+                        <p class="font-semibold text-slate-900 mb-2">
+                            Seorang tukang kebun menanam pohon. Tinggi pohon ($h$ meter) setelah $t$ tahun dinyatakan dengan fungsi $h = 2t + 3$.
+                        </p>
+                        <ol class="list-decimal list-inside text-slate-700 space-y-1 text-sm mb-4">
+                            <li>Berapa tinggi pohon saat baru ditanam ($t = 0$)?</li>
+                            <li>Berapa pertambahan tinggi pohon setiap tahunnya?</li>
+                            <li>Berapa tinggi pohon setelah $6$ tahun?</li>
+                        </ol>
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-4 text-sm text-emerald-900 space-y-1">
+                            <p class="font-bold">Pembahasan:</p>
+                            <p>a. Saat baru ditanam, $t = 0 \rightarrow h = 2(0) + 3 = 3\text{ meter}$.</p>
+                            <p>b. Koefisien $t$ adalah $2$, artinya tinggi pohon bertambah <strong>$2\text{ meter}$ setiap tahun</strong>.</p>
+                            <p>c. Setelah $6$ tahun, $t = 6 \rightarrow h = 2(6) + 3 = 12 + 3 = 15\text{ meter}$.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 11.2 Plotting Graphs -->
+            <article class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                    <h4 class="text-lg font-bold">11.2 Plotting Graphs (Menggambar Grafik Garis)</h4>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white/10">Visual</span>
+                </div>
+                <div class="p-6 sm:p-8 space-y-6">
+                    <p class="text-slate-700 leading-relaxed">
+                        Untuk menggambar grafik garis lurus dari suatu persamaan (misalnya $y = 2x - 2$), ikuti 3 langkah:
+                    </p>
+                    <ol class="list-decimal list-inside space-y-1.5 text-slate-700 text-sm sm:text-base">
+                        <li><strong>Buat Tabel Nilai:</strong> Pilih beberapa nilai $x$ (negatif, $0$, positif), lalu hitung $y$.</li>
+                        <li><strong>Plot Titik Koordinat:</strong> Pasangkan setiap $(x, y)$ pada bidang koordinat.</li>
+                        <li><strong>Tarik Garis Lurus:</strong> Hubungkan semua titik dengan penggaris lurus.</li>
+                    </ol>
+                    <div class="border border-slate-200 rounded-xl p-5 bg-white">
+                        <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 mb-2">Contoh Soal (Ref: Worksheet 11.2 No. 1)</span>
+                        <p class="font-semibold text-slate-900 mb-4">Lengkapi tabel nilai dan gambarlah grafik untuk fungsi $y = 2x - 2$.</p>
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+                            <div>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-sm text-center border-collapse border border-slate-300">
+                                        <thead>
+                                            <tr class="bg-slate-100">
+                                                <th class="border border-slate-300 p-2 font-bold">$x$</th>
+                                                <th class="border border-slate-300 p-2">$-2$</th>
+                                                <th class="border border-slate-300 p-2">$-1$</th>
+                                                <th class="border border-slate-300 p-2">$0$</th>
+                                                <th class="border border-slate-300 p-2">$1$</th>
+                                                <th class="border border-slate-300 p-2">$2$</th>
+                                                <th class="border border-slate-300 p-2">$3$</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="border border-slate-300 p-2 font-bold bg-slate-50">$y = 2x - 2$</td>
+                                                <td class="border border-slate-300 p-2 text-indigo-700 font-bold">$-6$</td>
+                                                <td class="border border-slate-300 p-2 text-indigo-700 font-bold">$-4$</td>
+                                                <td class="border border-slate-300 p-2 text-indigo-700 font-bold">$-2$</td>
+                                                <td class="border border-slate-300 p-2 text-indigo-700 font-bold">$0$</td>
+                                                <td class="border border-slate-300 p-2 text-indigo-700 font-bold">$2$</td>
+                                                <td class="border border-slate-300 p-2 text-indigo-700 font-bold">$4$</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-3">*Setiap $x$ bertambah $1$, nilai $y$ bertambah $2$. Titik potong sumbu-$y$ ada di $(0, -2)$.</p>
+                            </div>
+                            <div class="flex justify-center">
+                                <svg viewBox="0 0 240 220" class="w-full max-w-[260px] bg-slate-50 rounded-xl border border-slate-200 p-2">
+                                    <!-- Grid -->
+                                    <g stroke="#e2e8f0" stroke-width="1">
+                                        <line x1="40" y1="20" x2="40" y2="200"/><line x1="70" y1="20" x2="70" y2="200"/>
+                                        <line x1="100" y1="20" x2="100" y2="200"/><line x1="130" y1="20" x2="130" y2="200"/>
+                                        <line x1="160" y1="20" x2="160" y2="200"/><line x1="190" y1="20" x2="190" y2="200"/>
+                                        <line x1="20" y1="40" x2="220" y2="40"/><line x1="20" y1="70" x2="220" y2="70"/>
+                                        <line x1="20" y1="100" x2="220" y2="100"/><line x1="20" y1="130" x2="220" y2="130"/>
+                                        <line x1="20" y1="160" x2="220" y2="160"/><line x1="20" y1="190" x2="220" y2="190"/>
+                                    </g>
+                                    <!-- Axes -->
+                                    <line x1="20" y1="100" x2="220" y2="100" stroke="#334155" stroke-width="2"/>
+                                    <line x1="100" y1="20" x2="100" y2="200" stroke="#334155" stroke-width="2"/>
+                                    <text x="212" y="94" font-size="11" font-weight="bold" fill="#334155">x</text>
+                                    <text x="106" y="30" font-size="11" font-weight="bold" fill="#334155">y</text>
+                                    <!-- Line y = 2x - 2 (unit x=30, unit y=15, origin=(100,100)) -->
+                                    <line x1="40" y1="190" x2="190" y2="40" stroke="#4f46e5" stroke-width="2.5"/>
+                                    <circle cx="40" cy="190" r="3.5" fill="#4f46e5"/>
+                                    <circle cx="70" cy="160" r="3.5" fill="#4f46e5"/>
+                                    <circle cx="100" cy="130" r="4" fill="#ef4444"/>
+                                    <circle cx="130" cy="100" r="3.5" fill="#4f46e5"/>
+                                    <circle cx="160" cy="70" r="3.5" fill="#4f46e5"/>
+                                    <circle cx="190" cy="40" r="3.5" fill="#4f46e5"/>
+                                    <text x="106" y="135" font-size="9" fill="#b91c1c" font-weight="bold">(0,-2)</text>
+                                    <text x="132" y="95" font-size="9" fill="#4f46e5" font-weight="bold">(1,0)</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 11.3 Gradient and Intercept -->
+            <article class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                    <h4 class="text-lg font-bold">11.3 Gradient and Intercept ($y = mx + c$)</h4>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white/10">Konsep Inti</span>
+                </div>
+                <div class="p-6 sm:p-8 space-y-6">
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-5 text-center">
+                        <p class="text-xl font-extrabold text-indigo-900">$$y = mx + c$$</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 text-sm text-left">
+                            <div class="bg-white p-3 rounded-lg border border-indigo-100">
+                                <strong class="text-indigo-700">$m$ = Gradient (Kemiringan)</strong><br>
+                                Seberapa curam garis. Jika $m &gt; 0$ garis naik ke kanan, jika $m &lt; 0$ garis turun ke kanan.
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-indigo-100">
+                                <strong class="text-indigo-700">$c$ = $y$-intercept</strong><br>
+                                Titik di mana garis memotong sumbu-$y$, yaitu koordinat $(0, c)$.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3 Cara Menentukan Gradien -->
+                    <div class="pt-4 border-t border-slate-200">
+                        <h4 class="text-lg font-bold text-slate-900 mb-3">3 Cara Menentukan Gradien ($m$)</h4>
+                        <div class="space-y-4 mb-6">
+                            <div class="p-4 rounded-xl border border-indigo-200 bg-indigo-50/40 space-y-2">
+                                <h5 class="font-bold text-indigo-900">1. Dari Persamaan Bentuk $y = mx + c$ (Koefisien $y = 1$)</h5>
+                                <p class="text-sm text-slate-700">Gradiennya adalah <strong>koefisien di depan variabel $x$</strong>.</p>
+                                <div class="bg-white p-3 rounded-lg border border-indigo-100 text-sm text-slate-800">
+                                    <p class="font-semibold text-indigo-700">Contoh Soal:</p>
+                                    <p>Tentukan gradien dari $y = 4x - 7$ dan $y = 10 - 3x$.</p>
+                                    <ul class="list-disc list-inside text-emerald-900 mt-1 space-y-0.5">
+                                        <li>$y = 4x - 7 \rightarrow m = 4$.</li>
+                                        <li>$y = 10 - 3x \iff y = -3x + 10 \rightarrow m = -3$.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl border border-amber-200 bg-amber-50/40 space-y-2">
+                                <h5 class="font-bold text-amber-900">2. Dari Persamaan dengan Koefisien $y &gt; 1$ ($by = mx + c$ atau $ax + by = c$)</h5>
+                                <p class="text-sm text-slate-700">Bagi seluruh suku dengan koefisien $y$ agar menjadi $y = mx + c$, atau gunakan rumus cepat $m = -\dfrac{a}{b}$.</p>
+                                <div class="bg-white p-3 rounded-lg border border-amber-100 text-sm text-slate-800">
+                                    <p class="font-semibold text-amber-700">Contoh Soal:</p>
+                                    <p>Tentukan gradien dan $y$-intercept dari $2y = 6x - 8$ dan $3x + 2y = 12$.</p>
+                                    <ul class="list-disc list-inside text-emerald-900 mt-1 space-y-1">
+                                        <li>$2y = 6x - 8$ (bagi $2$): $y = 3x - 4 \rightarrow m = 3,\ c = -4$.</li>
+                                        <li>$3x + 2y = 12 \implies 2y = -3x + 12 \implies y = -\dfrac{3}{2}x + 6 \rightarrow m = -\dfrac{3}{2},\ c = 6$.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 space-y-2">
+                                <h5 class="font-bold text-emerald-900">3. Dari Dua Titik yang Diketahui: $(x_1, y_1)$ dan $(x_2, y_2)$</h5>
+                                <div class="text-center text-sm bg-white p-2 rounded border border-emerald-200">
+                                    $$m = \frac{y_2 - y_1}{x_2 - x_1}$$
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-emerald-100 text-sm text-slate-800">
+                                    <p class="font-semibold text-emerald-700">Contoh Soal:</p>
+                                    <p>Tentukan gradien garis yang melalui titik $A(2, 3)$ dan $B(6, 11)$.</p>
+                                    <p class="text-emerald-900 mt-1">$$m = \frac{11 - 3}{6 - 2} = \frac{8}{4} = 2$$</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4 Jenis Hubungan Dua Garis -->
+                        <h4 class="text-lg font-bold text-slate-900 mb-3 pt-4 border-t border-slate-200">4 Jenis Hubungan Dua Garis Lurus</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
+                                <h5 class="font-bold text-indigo-800">1. Sejajar (<em>Parallel</em>)</h5>
+                                <p class="text-xs font-semibold text-slate-600">Syarat: $m_1 = m_2$ dan $c_1 \neq c_2$</p>
+                                <p class="text-sm text-slate-700">Tidak pernah berpotongan karena kemiringannya sama.</p>
+                                <p class="text-xs bg-white p-2 rounded border border-slate-200">Contoh: $y = 2x + 5$ dan $y = 2x - 3$</p>
+                            </div>
+                            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
+                                <h5 class="font-bold text-sky-800">2. Berpotongan (<em>Intersecting</em>)</h5>
+                                <p class="text-xs font-semibold text-slate-600">Syarat: $m_1 \neq m_2$</p>
+                                <p class="text-sm text-slate-700">Bertemu di tepat satu titik potong.</p>
+                                <p class="text-xs bg-white p-2 rounded border border-slate-200">Contoh: $y = 3x + 1$ dan $y = x + 5$</p>
+                            </div>
+                            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
+                                <h5 class="font-bold text-rose-800">3. Tegak Lurus (<em>Perpendicular</em>)</h5>
+                                <p class="text-xs font-semibold text-slate-600">Syarat: $m_1 \times m_2 = -1$</p>
+                                <p class="text-sm text-slate-700">Berpotongan membentuk sudut siku-siku $90^\circ$.</p>
+                                <p class="text-xs bg-white p-2 rounded border border-slate-200">Contoh: $y = 2x + 1$ dan $y = -\dfrac{1}{2}x + 4$</p>
+                            </div>
+                            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
+                                <h5 class="font-bold text-emerald-800">4. Berimpit (<em>Coincident</em>)</h5>
+                                <p class="text-xs font-semibold text-slate-600">Syarat: $m_1 = m_2$ dan $c_1 = c_2$</p>
+                                <p class="text-sm text-slate-700">Merupakan garis yang sama persis (hanya beda bentuk penulisan).</p>
+                                <p class="text-xs bg-white p-2 rounded border border-slate-200">Contoh: $y = 2x + 3$ dan $2y = 4x + 6$</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 11.4 Interpreting Graphs -->
+            <article class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                    <h4 class="text-lg font-bold">11.4 Interpreting Graphs (Membaca Grafik)</h4>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white/10">Aplikasi</span>
+                </div>
+                <div class="p-6 sm:p-8 space-y-5">
+                    <p class="text-slate-700 leading-relaxed">
+                        Saat membaca grafik nyata (seperti pengisian dua ember pada <em>Worksheet 11.4 No. 2</em>), perhatikan 3 hal penting:
+                    </p>
+                    <ul class="list-disc list-inside text-slate-700 text-sm sm:text-base space-y-1">
+                        <li><strong>Titik awal ($y$-intercept):</strong> Nilai mula-mula saat waktu $t = 0$.</li>
+                        <li><strong>Kemiringan (Gradien):</strong> Laju perubahan (semakin curam, semakin cepat).</li>
+                        <li><strong>Titik potong:</strong> Saat kedua kondisi memiliki nilai yang sama persis.</li>
+                    </ul>
+                    <div class="border border-slate-200 rounded-xl p-5 bg-white grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                        <div class="space-y-2 text-sm text-slate-700">
+                            <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600">Contoh Soal (Ref: Worksheet 11.4 No. 2)</span>
+                            <p>Dua ember diisi air. <strong>Bucket 1</strong> mulai dari $5$ liter (+$1$ liter/menit) dan <strong>Bucket 2</strong> mulai dari $1$ liter (+$3$ liter/menit).</p>
+                            <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-3.5 text-emerald-900 space-y-1">
+                                <p><strong>a) Awal:</strong> Bucket 1 $= 5\text{ L}$, Bucket 2 $= 1\text{ L}$.</p>
+                                <p><strong>b) Laju isi:</strong> Bucket 2 lebih cepat ($3\text{ L/menit}$) dibanding Bucket 1 ($1\text{ L/menit}$).</p>
+                                <p><strong>c) Titik potong:</strong> Kedua garis bertemu di $(2, 7)$, artinya pada <strong>menit ke-$2$</strong> keduanya berisi <strong>$7$ liter</strong>.</p>
+                            </div>
+                        </div>
+                        <div class="flex justify-center">
+                            <svg viewBox="0 0 240 190" class="w-full max-w-[260px] bg-slate-50 rounded-xl border border-slate-200 p-2">
+                                <g stroke="#e2e8f0" stroke-width="1">
+                                    <line x1="40" y1="20" x2="40" y2="160"/><line x1="90" y1="20" x2="90" y2="160"/>
+                                    <line x1="140" y1="20" x2="140" y2="160"/><line x1="190" y1="20" x2="190" y2="160"/>
+                                    <line x1="40" y1="160" x2="210" y2="160"/><line x1="40" y1="120" x2="210" y2="120"/>
+                                    <line x1="40" y1="80" x2="210" y2="80"/><line x1="40" y1="40" x2="210" y2="40"/>
+                                </g>
+                                <line x1="40" y1="160" x2="210" y2="160" stroke="#334155" stroke-width="2"/>
+                                <line x1="40" y1="20" x2="40" y2="160" stroke="#334155" stroke-width="2"/>
+                                <!-- Bucket 1: (0,5)->(3,8) -->
+                                <line x1="40" y1="100" x2="190" y2="64" stroke="#0284c7" stroke-width="2.5"/>
+                                <text x="155" y="58" font-size="9" fill="#0284c7" font-weight="bold">Bucket 1</text>
+                                <!-- Bucket 2: (0,1)->(3,10) -->
+                                <line x1="40" y1="148" x2="190" y2="40" stroke="#ea580c" stroke-width="2.5"/>
+                                <text x="148" y="34" font-size="9" fill="#ea580c" font-weight="bold">Bucket 2</text>
+                                <!-- Intersection (2,7) -->
+                                <circle cx="140" cy="76" r="4.5" fill="#16a34a"/>
+                                <text x="147" y="81" font-size="9" fill="#16a34a" font-weight="bold">(2, 7)</text>
+                                <text x="115" y="178" font-size="9" fill="#334155" font-weight="bold">Menit</text>
+                                <text x="8" y="95" font-size="9" fill="#334155" font-weight="bold">L</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- 5. LATIHAN SOAL TERBIMBING -->
+        <section id="latihan" class="scroll-mt-20 space-y-5">
+            <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-violet-100 text-violet-700 font-bold flex items-center justify-center text-sm">5</span>
+                <h3 class="text-2xl font-extrabold text-slate-900">Latihan Soal Terbimbing (Ref: Worksheet Graph.pdf)</h3>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Guided 1 -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                    <span class="px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-bold rounded-full inline-block mb-3">11.1 Functions • Ref: Ex 11.1 No. 1</span>
+                    <p class="text-slate-800 font-medium mb-4">
+                        Biaya menyewa tangga terdiri dari biaya pengantaran <strong>$\$10$</strong> ditambah sewa per hari <strong>$\$5$</strong>.<br>
+                        a) Hitung biaya menyewa tangga selama <strong>$3$ hari</strong> dan <strong>$7$ hari</strong>.<br>
+                        b) Jika biaya sewa selama $n$ hari adalah $\$h$, tuliskan fungsi $h$ dalam $n$.
+                    </p>
+                    <button onclick="toggleStep('step1')" class="text-sm font-semibold text-indigo-600 hover:text-indigo-800">
+                        💡 Tampilkan Petunjuk &amp; Langkah Penyelesaian
+                    </button>
+                    <div id="step1" class="hidden mt-4 p-4 bg-slate-50 rounded-xl border border-slate-200 text-sm text-slate-700 space-y-1.5">
+                        <p><strong>a)</strong> Untuk $3$ hari: $10 + 5(3) = \$25$. Untuk $7$ hari: $10 + 5(7) = \$45$.</p>
+                        <p><strong>b)</strong> Rumus fungsi: <strong class="text-emerald-700">$h = 5n + 10$</strong></p>
+                    </div>
+                </div>
+
+                <!-- Guided 2 -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                    <span class="px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-bold rounded-full inline-block mb-3">11.2 Plotting Graphs • Ref: Ex 11.2 No. 5</span>
+                    <p class="text-slate-800 font-medium mb-4">
+                        Diberikan fungsi $y = 6 - 2x$. Manakah di antara titik berikut yang terletak pada garis tersebut?<br>
+                        <span class="text-sm">$A(-4, 14)$ &nbsp;|&nbsp; $B(6, -4)$ &nbsp;|&nbsp; $C(-8, 20)$ &nbsp;|&nbsp; $D(10, -14)$</span>
+                    </p>
+                    <button onclick="toggleStep('step2')" class="text-sm font-semibold text-indigo-600 hover:text-indigo-800">
+                        💡 Tampilkan Petunjuk &amp; Langkah Penyelesaian
+                    </button>
+                    <div id="step2" class="hidden mt-4 p-4 bg-slate-50 rounded-xl border border-slate-200 text-sm text-slate-700 space-y-1">
+                        <p>Substitusi nilai $x$ ke $y = 6 - 2x$:</p>
+                        <ul class="list-disc list-inside ml-2">
+                            <li><strong>$A(-4, 14)$:</strong> $6 - 2(-4) = 14$ ✅ Benar</li>
+                            <li><strong>$B(6, -4)$:</strong> $6 - 2(6) = -6 \neq -4$ ❌ Salah</li>
+                            <li><strong>$C(-8, 20)$:</strong> $6 - 2(-8) = 22 \neq 20$ ❌ Salah</li>
+                            <li><strong>$D(10, -14)$:</strong> $6 - 2(10) = -14$ ✅ Benar</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Guided 3 -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                    <span class="px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-bold rounded-full inline-block mb-3">11.3 Gradient &amp; Intercept • Ref: Ex 11.3 No. 11</span>
+                    <p class="text-slate-800 font-medium mb-4">
+                        Tiga garis sejajar A, B, dan C memotong sumbu-$y$ di $(0, 30)$, $(0, 20)$, dan $(0, 10)$. Jika salah satu garisnya adalah $y = 10x + 20$, tentukan persamaan kedua garis lainnya dan garis sejajar yang melalui $(0, -10)$!
+                    </p>
+                    <button onclick="toggleStep('step3')" class="text-sm font-semibold text-indigo-600 hover:text-indigo-800">
+                        💡 Tampilkan Petunjuk &amp; Langkah Penyelesaian
+                    </button>
+                    <div id="step3" class="hidden mt-4 p-4 bg-slate-50 rounded-xl border border-slate-200 text-sm text-slate-700 space-y-1">
+                        <p>Karena sejajar, semua garis memiliki gradien sama yaitu $m = 10$.</p>
+                        <ul class="list-disc list-inside ml-2">
+                            <li>Garis A: <strong class="text-emerald-700">$y = 10x + 30$</strong></li>
+                            <li>Garis B: $y = 10x + 20$ (diketahui)</li>
+                            <li>Garis C: <strong class="text-emerald-700">$y = 10x + 10$</strong></li>
+                            <li>Melalui $(0, -10)$: <strong class="text-emerald-700">$y = 10x - 10$</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500 mt-12">
+        Unit 11: Graphs • Cambridge Lower Secondary Mathematics Grade 8
+    </footer>
+
+    <script>
+        const answeredCorrect = new Set();
+
+        function checkWarmup(num, correct) {
+            const input = document.getElementById('w' + num);
+            const feedback = document.getElementById('f' + num);
+            const val = input.value.trim().toLowerCase();
+
+            feedback.classList.remove('hidden', 'text-emerald-600', 'text-rose-600');
+            if (val === correct.toLowerCase()) {
+                feedback.textContent = '✅ Benar! Kerja bagus.';
+                feedback.classList.add('text-emerald-600');
+                answeredCorrect.add(num);
+            } else {
+                feedback.textContent = '❌ Kurang tepat, coba hitung kembali ya!';
+                feedback.classList.add('text-rose-600');
+            }
+            document.getElementById('warmup-score').textContent = `Skor: ${answeredCorrect.size} / 8`;
+        }
+
+        function toggleStep(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
