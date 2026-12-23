@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Interaktif 40 Soal Essay — Unit 11: Graphs (Cambridge Grade 8)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- KaTeX CSS & JS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .katex-display {
+            margin: 0.4rem 0;
+            overflow-x: auto;
+        }
+        .coord-dot {
+            cursor: pointer;
+            transition: r 0.15s ease, fill 0.15s ease;
+        }
+        .coord-dot:hover {
+            r: 7;
+            fill: #6366f1;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased flex flex-col">
+
+    <!-- Sticky Header & Scoreboard -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white font-extrabold flex items-center justify-center shadow-sm">
+                    40
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight">Kuis Essay: Unit 11 Graphs</h1>
+                    <p class="text-[11px] sm:text-xs text-slate-500">Auto-save aktif • Navigasi 1 soal per layar</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+                <span class="px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200" id="stat-correct">Benar: 0</span>
+                <span class="px-3 py-1.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200" id="stat-surrender">Menyerah: 0</span>
+                <span class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200" id="stat-progress">Selesai: 0 / 40</span>
+            </div>
+        </div>
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-100 h-1.5">
+            <div id="progress-bar" class="bg-indigo-600 h-1.5 transition-all duration-300" style="width: 0%"></div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-5">
+
+        <!-- Filter & Reset Bar -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5">
+                <button onclick="setFilter('all')" data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition">Semua (40)</button>
+                <button onclick="setFilter('11.1')" data-filter="11.1" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">11.1 Functions</button>
+                <button onclick="setFilter('11.2')" data-filter="11.2" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">11.2 Tabel &amp; Plot</button>
+                <button onclick="setFilter('11.3')" data-filter="11.3" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">11.3 Gradien &amp; Garis</button>
+                <button onclick="setFilter('11.4')" data-filter="11.4" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">11.4 Interpretasi</button>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg font-semibold" id="save-indicator">✓ Tersimpan otomatis</span>
+                <button onclick="resetAll()" class="px-3.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-rose-50 hover:text-rose-700 text-xs font-bold transition">
+                    ↻ Reset Kuis
+                </button>
+            </div>
+        </section>
+
+        <!-- Single Question Card Container -->
+        <div id="question-stage"></div>
+
+        <!-- Prev / Next Navigation Buttons -->
+        <div class="flex items-center justify-between gap-3">
+            <button id="btn-prev" onclick="navigate(-1)" class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-800 text-sm font-bold shadow-sm hover:bg-slate-50 transition disabled:opacity-40 disabled:cursor-not-allowed">
+                ← Sebelumnya
+            </button>
+            <span id="nav-counter" class="text-xs sm:text-sm font-bold text-slate-600">Soal 1 dari 40</span>
+            <button id="btn-next" onclick="navigate(1)" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold shadow-sm hover:bg-indigo-700 transition disabled:opacity-40 disabled:cursor-not-allowed">
+                Berikutnya →
+            </button>
+        </div>
+
+        <!-- Number Palette Navigation -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Navigasi Nomor Soal</h2>
+                <div class="flex items-center gap-3 text-[11px] font-semibold text-slate-600">
+                    <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Belum</span>
+                    <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Benar</span>
+                    <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Menyerah</span>
+                    <span class="flex items-center gap-1"><span class="w-3 h-3 rounded ring-2 ring-indigo-600 inline-block"></span> Aktif</span>
+                </div>
+            </div>
+            <div id="palette-grid" class="grid grid-cols-8 sm:grid-cols-10 md:grid-cols-20 gap-1.5"></div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 mt-8">
+        Kuis Interaktif Unit 11: Graphs • Cambridge Lower Secondary Mathematics Grade 8 (Auto-save LocalStorage)
+    </footer>
+
+    <script>
+        const STORAGE_KEY = 'quiz_unit11_graphs_v2';
+
+        // ============================================================
+        // DATA 40 SOAL ESSAY (Tipe: 'text', 'table_plot')
+        // Diadaptasi dari Worksheet Graph.pdf (berbeda dari contoh di modul)
+        // ============================================================
+        const questions = [
+            // --- 11.1 FUNCTIONS (10 Soal: 1–10) ---
+            {
+                id: 1, cat: '11.1', type: 'text',
+                title: 'Substitusi Fungsi Linear',
+                prompt: 'Diberikan fungsi $y = 4x - 3$. Hitung nilai $y$ jika $x = 5$.',
+                placeholder: '',
+                answers: ['17'],
+                explanation: '$y = 4(5) - 3 = 20 - 3 = 17$.'
+            },
+            {
+                id: 2, cat: '11.1', type: 'text',
+                title: 'Substitusi Bilangan Negatif',
+                prompt: 'Diberikan fungsi $y = 3x + 7$. Hitung nilai $y$ jika $x = -4$.',
+                placeholder: '',
+                answers: ['-5'],
+                explanation: '$y = 3(-4) + 7 = -12 + 7 = -5$.'
+            },
+            {
+                id: 3, cat: '11.1', type: 'text',
+                title: 'Sewa Tiket Bioskop (Ref: Ex 11.1 No. 2)',
+                prompt: 'Harga tiket bioskop adalah $\\$8$ per tiket ditambah biaya pemesanan $\\$4$. Berapa total biaya untuk membeli $5$ tiket? (tulis angka saja)',
+                placeholder: '',
+                answers: ['44'],
+                explanation: 'Total biaya $= 8(5) + 4 = 40 + 4 = \\$44$.'
+            },
+            {
+                id: 4, cat: '11.1', type: 'text',
+                title: 'Mencari Nilai Input (Ref: Ex 11.1 No. 6)',
+                prompt: 'Untuk fungsi $s = 24 - 2t$, berapakah nilai $t$ yang membuat $s = 0$?',
+                placeholder: '',
+                answers: ['12'],
+                explanation: '$0 = 24 - 2t \\implies 2t = 24 \\implies t = 12$.'
+            },
+            {
+                id: 5, cat: '11.1', type: 'text',
+                title: 'Hubungan Umur Pria & Wanita (Ref: Ex 11.1 No. 7)',
+                prompt: 'Umur seorang pria ($m$) adalah $5$ tahun lebih tua dari dua kali umur seorang wanita ($w$). Jika umur wanita $32$ tahun, berapa umur pria tersebut?',
+                placeholder: '',
+                answers: ['69'],
+                explanation: '$m = 2w + 5 = 2(32) + 5 = 64 + 5 = 69\\text{ tahun}$.'
+            },
+            {
+                id: 6, cat: '11.1', type: 'text',
+                title: 'Menulis Rumus Umur (Ref: Ex 11.1 No. 7c)',
+                prompt: 'Dari soal sebelumnya (umur pria $m$ adalah $5$ tahun lebih tua dari dua kali umur wanita $w$), tuliskan rumus fungsi $m$ dalam $w$.',
+                placeholder: '',
+                answers: ['m=2w+5', 'm=5+2w'],
+                explanation: 'Rumus fungsinya adalah $m = 2w + 5$.'
+            },
+            {
+                id: 7, cat: '11.1', type: 'text',
+                title: 'Keliling Persegi Panjang (Ref: Ex 11.1 No. 9)',
+                prompt: 'Sebuah persegi panjang memiliki lebar $4\\text{ cm}$ dan panjang $x\\text{ cm}$. Jika $x = 6\\text{ cm}$, berapakah kelilingnya ($p$)?',
+                placeholder: '',
+                answers: ['20'],
+                explanation: 'Keliling $p = 2(x + 4) = 2(6 + 4) = 20\\text{ cm}$.'
+            },
+            {
+                id: 8, cat: '11.1', type: 'text',
+                title: 'Hubungan Umur Anak (Ref: Ex 11.1 No. 8)',
+                prompt: 'Umur anak perempuan ($g$) dinyatakan dengan $g = 3b - 6$, dengan $b$ umur anak laki-laki. Jika $b = 5$, berapakah $g$?',
+                placeholder: '',
+                answers: ['9'],
+                explanation: '$g = 3(5) - 6 = 15 - 6 = 9\\text{ tahun}$.'
+            },
+            {
+                id: 9, cat: '11.1', type: 'text',
+                title: 'Refund Sewa Sepeda (Ref: Ex 11.1 No. 12)',
+                prompt: 'Biaya sewa sepeda untuk $n$ hari adalah $y = 5n + 10$. Jika Zara mengembalikan sepeda $1$ hari lebih awal, berapa dolar pengembalian dana (*refund*) yang ia terima?',
+                placeholder: '',
+                answers: ['5'],
+                explanation: 'Biaya tambahan per hari adalah koefisien $n$, yaitu $\\$5$. Jadi *refund* untuk 1 hari adalah $\\$5$.'
+            },
+            {
+                id: 10, cat: '11.1', type: 'text',
+                title: 'Substitusi Pecahan',
+                prompt: 'Diberikan fungsi $y = \\frac{1}{2}x + 4$. Hitung nilai $y$ jika $x = -6$.',
+                placeholder: '',
+                answers: ['1'],
+                explanation: '$y = \\frac{1}{2}(-6) + 4 = -3 + 4 = 1$.'
+            },
+
+            // --- 11.2 TABEL NILAI & PLOT GRAFIK GABUNGAN (8 Soal: 11–18) ---
+            {
+                id: 11, cat: '11.2', type: 'table_plot',
+                title: 'Tabel & Plot $y = x + 1$',
+                prompt: '1) Lengkapi tabel nilai untuk $y = x + 1$. <br>2) Kemudian klik <strong>semua titik $(x,y)$</strong> dari tabel tersebut pada bidang koordinat di samping.',
+                xValues: [-2, -1, 0, 1, 2],
+                answers: ['-1', '0', '1', '2', '3'],
+                requiredCount: 5,
+                checkFn: (x, y) => y === x + 1,
+                explanation: 'Titik tabel: $(-2,-1), (-1,0), (0,1), (1,2), (2,3)$. Semua titik membentuk satu garis lurus.'
+            },
+            {
+                id: 12, cat: '11.2', type: 'table_plot',
+                title: 'Tabel & Plot $y = 2x$ (Ref: Ex 11.3 No. 2)',
+                prompt: '1) Lengkapi tabel nilai untuk $y = 2x$. <br>2) Klik semua titik $(x,y)$ dari tabel pada bidang koordinat.',
+                xValues: [-2, -1, 0, 1, 2],
+                answers: ['-4', '-2', '0', '2', '4'],
+                requiredCount: 5,
+                checkFn: (x, y) => y === 2 * x,
+                explanation: 'Titik tabel: $(-2,-4), (-1,-2), (0,0), (1,2), (2,4)$.'
+            },
+            {
+                id: 13, cat: '11.2', type: 'table_plot',
+                title: 'Tabel & Plot $y = -x + 2$ (Ref: Ex 11.3 No. 6)',
+                prompt: '1) Lengkapi tabel nilai untuk $y = -x + 2$. <br>2) Klik semua titik $(x,y)$ dari tabel pada bidang koordinat.',
+                xValues: [-2, -1, 0, 1, 2],
+                answers: ['4', '3', '2', '1', '0'],
+                requiredCount: 5,
+                checkFn: (x, y) => y === -x + 2,
+                explanation: 'Titik tabel: $(-2,4), (-1,3), (0,2), (1,1), (2,0)$.'
+            },
+            {
+                id: 14, cat: '11.2', type: 'table_plot',
+                title: 'Tabel & Plot $y = 2x - 1$ (Ref: Ex 11.3 No. 2)',
+                prompt: '1) Lengkapi tabel nilai untuk $y = 2x - 1$. <br>2) Klik minimal <strong>4 titik</strong> $(x,y)$ dari tabel pada bidang koordinat.',
+                xValues: [-1, 0, 1, 2],
+                answers: ['-3', '-1', '1', '3'],
+                requiredCount: 4,
+                checkFn: (x, y) => y === 2 * x - 1,
+                explanation: 'Titik tabel: $(-1,-3), (0,-1), (1,1), (2,3)$.'
+            },
+            {
+                id: 15, cat: '11.2', type: 'table_plot',
+                title: 'Tabel & Plot $y = x - 1$',
+                prompt: '1) Lengkapi tabel nilai untuk $y = x - 1$. <br>2) Klik semua titik $(x,y)$ dari tabel pada bidang koordinat.',
+                xValues: [-2, -1, 0, 1, 2],
+                answers: ['-3', '-2', '-1', '0', '1'],
+                requiredCount: 5,
+                checkFn: (x, y) => y === x - 1,
+                explanation: 'Titik tabel: $(-2,-3), (-1,-2), (0,-1), (1,0), (2,1)$.'
+            },
+            {
+                id: 16, cat: '11.2', type: 'table_plot',
+                title: 'Tabel & Plot $y = -x$',
+                prompt: '1) Lengkapi tabel nilai untuk $y = -x$. <br>2) Klik semua titik $(x,y)$ dari tabel pada bidang koordinat.',
+                xValues: [-2, -1, 0, 1, 2],
+                answers: ['2', '1', '0', '-1', '-2'],
+                requiredCount: 5,
+                checkFn: (x, y) => y === -x,
+                explanation: 'Titik tabel: $(-2,2), (-1,1), (0,0), (1,-1), (2,-2)$.'
+            },
+            {
+                id: 17, cat: '11.2', type: 'text',
+                title: 'Uji Titik pada Garis (Ref: Ex 11.2 No. 5)',
+                prompt: 'Diberikan persamaan $y = 6 - 2x$. Apakah titik $(10, -14)$ terletak pada garis tersebut? (jawab: <strong>ya</strong> atau <strong>tidak</strong>)',
+                placeholder: '',
+                answers: ['ya'],
+                explanation: 'Substitusi $x = 10$: $y = 6 - 2(10) = 6 - 20 = -14$. Sesuai, jadi jawabannya <strong>ya</strong>.'
+            },
+            {
+                id: 18, cat: '11.2', type: 'text',
+                title: 'Melengkapi Koordinat (Ref: Ex 11.2 No. 9)',
+                prompt: 'Garis memiliki persamaan $y = 25x - 10$. Jika sebuah titik pada garis memiliki $y = 90$, berapakah nilai $x$?',
+                placeholder: '',
+                answers: ['4'],
+                explanation: '$90 = 25x - 10 \\implies 100 = 25x \\implies x = 4$.'
+            },
+
+            // --- 11.3 GRADIEN, INTERCEPT & HUBUNGAN DUA GARIS (16 Soal: 19–34) ---
+            {
+                id: 19, cat: '11.3', type: 'text',
+                title: 'Gradien dari Bentuk Standar',
+                prompt: 'Tentukan gradien ($m$) dari persamaan garis $y = 5x - 8$.',
+                placeholder: '',
+                answers: ['5'],
+                explanation: 'Pada bentuk $y = mx + c$, koefisien $x$ adalah gradiennya, jadi $m = 5$.'
+            },
+            {
+                id: 20, cat: '11.3', type: 'text',
+                title: 'Gradien Negatif (Ref: Ex 11.3 No. 7)',
+                prompt: 'Tentukan gradien ($m$) dari persamaan garis $y = 10 - 5x$.',
+                placeholder: '',
+                answers: ['-5'],
+                explanation: 'Ubah menjadi $y = -5x + 10$, sehingga gradiennya $m = -5$.'
+            },
+            {
+                id: 21, cat: '11.3', type: 'text',
+                title: 'Titik Potong Sumbu-y (Ref: Ex 11.3 No. 7b)',
+                prompt: 'Pada titik koordinat berapakah garis $y = 10 - 5x$ memotong sumbu-$y$? (tulis format: <strong>(0,c)</strong>)',
+                placeholder: '',
+                answers: ['(0,10)'],
+                explanation: 'Saat $x = 0$, $y = 10$, sehingga memotong sumbu-$y$ di titik $(0, 10)$.'
+            },
+            {
+                id: 22, cat: '11.3', type: 'text',
+                title: 'Titik Potong Sumbu-x (Ref: Ex 11.3 No. 7c)',
+                prompt: 'Pada nilai $x$ berapakah garis $y = 10 - 5x$ memotong sumbu-$x$?',
+                placeholder: '',
+                answers: ['2'],
+                explanation: 'Memotong sumbu-$x$ saat $y = 0 \\implies 0 = 10 - 5x \\implies 5x = 10 \\implies x = 2$.'
+            },
+            {
+                id: 23, cat: '11.3', type: 'text',
+                title: 'Gradien Koefisien $y > 1$ (Bagian 1)',
+                prompt: 'Tentukan gradien ($m$) dari persamaan garis $2y = 6x - 10$.',
+                placeholder: '',
+                answers: ['3'],
+                explanation: 'Bagi semua suku dengan $2$: $y = 3x - 5$. Maka $m = 3$.'
+            },
+            {
+                id: 24, cat: '11.3', type: 'text',
+                title: 'Gradien Koefisien $y > 1$ (Bagian 2)',
+                prompt: 'Tentukan gradien ($m$) dari persamaan garis $3y = -12x + 9$.',
+                placeholder: '',
+                answers: ['-4'],
+                explanation: 'Bagi semua suku dengan $3$: $y = -4x + 3$. Maka $m = -4$.'
+            },
+            {
+                id: 25, cat: '11.3', type: 'text',
+                title: 'Gradien Bentuk Implisit $ax+by=c$',
+                prompt: 'Tentukan gradien ($m$) dari persamaan garis $3x + 2y = 12$. (format pecahan: -a/b)',
+                placeholder: '',
+                answers: ['-3/2', '-1.5', '-1,5'],
+                explanation: '$2y = -3x + 12 \\implies y = -\\frac{3}{2}x + 6$, maka $m = -\\frac{3}{2}$.'
+            },
+            {
+                id: 26, cat: '11.3', type: 'text',
+                title: 'Gradien Bentuk Implisit $ax-by=c$',
+                prompt: 'Tentukan gradien ($m$) dari persamaan garis $4x - 2y = 8$.',
+                placeholder: '',
+                answers: ['2'],
+                explanation: '$-2y = -4x + 8 \\implies y = 2x - 4$, maka $m = 2$.'
+            },
+            {
+                id: 27, cat: '11.3', type: 'text',
+                title: 'Gradien dari Dua Titik (Positif)',
+                prompt: 'Tentukan gradien garis yang melalui titik $A(1, 3)$ dan $B(5, 11)$.',
+                placeholder: '',
+                answers: ['2'],
+                explanation: '$m = \\frac{11 - 3}{5 - 1} = \\frac{8}{4} = 2$.'
+            },
+            {
+                id: 28, cat: '11.3', type: 'text',
+                title: 'Gradien dari Dua Titik (Negatif)',
+                prompt: 'Tentukan gradien garis yang melalui titik $P(2, 10)$ dan $Q(6, 2)$.',
+                placeholder: '',
+                answers: ['-2'],
+                explanation: '$m = \\frac{2 - 10}{6 - 2} = \\frac{-8}{4} = -2$.'
+            },
+            {
+                id: 29, cat: '11.3', type: 'text',
+                title: 'Gradien Titik Koordinat Negatif',
+                prompt: 'Tentukan gradien garis yang melalui titik $(-2, -3)$ dan $(2, 9)$.',
+                placeholder: '',
+                answers: ['3'],
+                explanation: '$m = \\frac{9 - (-3)}{2 - (-2)} = \\frac{12}{4} = 3$.'
+            },
+            {
+                id: 30, cat: '11.3', type: 'text',
+                title: 'Hubungan Dua Garis (1)',
+                prompt: 'Apa hubungan antara garis $y = 3x + 5$ dan $y = 3x - 2$? (sejajar / berpotongan / tegak lurus / berimpit)',
+                placeholder: '',
+                answers: ['sejajar', 'parallel'],
+                explanation: 'Keduanya memiliki gradien sama ($m_1 = m_2 = 3$) dan $y$-intercept berbeda ($5 \\neq -2$), sehingga <strong>sejajar</strong>.'
+            },
+            {
+                id: 31, cat: '11.3', type: 'text',
+                title: 'Hubungan Dua Garis (2)',
+                prompt: 'Apa hubungan antara garis $y = 2x + 1$ dan $y = -\\frac{1}{2}x + 4$? (sejajar / berpotongan / tegak lurus / berimpit)',
+                placeholder: '',
+                answers: ['tegak lurus', 'tegaklurus', 'perpendicular'],
+                explanation: 'Hasil kali gradien: $2 \\times (-\\frac{1}{2}) = -1$, sehingga kedua garis saling <strong>tegak lurus</strong>.'
+            },
+            {
+                id: 32, cat: '11.3', type: 'text',
+                title: 'Hubungan Dua Garis (3)',
+                prompt: 'Apa hubungan antara garis $y = 2x + 3$ dan $2y = 4x + 6$? (sejajar / berpotongan / tegak lurus / berimpit)',
+                placeholder: '',
+                answers: ['berimpit', 'coincident'],
+                explanation: 'Jika $2y = 4x + 6$ dibagi $2$, hasilnya $y = 2x + 3$. Kedua garis sama persis, sehingga <strong>berimpit</strong>.'
+            },
+            {
+                id: 33, cat: '11.3', type: 'text',
+                title: 'Hubungan Dua Garis (4)',
+                prompt: 'Apa hubungan antara garis $y = 4x + 1$ dan $y = x + 5$? (sejajar / berpotongan / tegak lurus / berimpit)',
+                placeholder: '',
+                answers: ['berpotongan', 'intersecting'],
+                explanation: 'Gradien berbeda ($m_1 = 4 \\neq m_2 = 1$) dan $4 \\times 1 \\neq -1$, sehingga hanya <strong>berpotongan</strong> biasa.'
+            },
+            {
+                id: 34, cat: '11.3', type: 'text',
+                title: 'Garis Sejajar melalui Titik Asal (Ref: Ex 11.3 No. 7d)',
+                prompt: 'Tuliskan persamaan garis yang <strong>sejajar</strong> dengan $y = 10 - 5x$ dan melalui titik asal $(0, 0)$.',
+                placeholder: '',
+                answers: ['y=-5x'],
+                explanation: 'Karena sejajar maka $m = -5$, dan melalui $(0,0)$ maka $c = 0$. Jadi persamaannya $y = -5x$.'
+            },
+
+            // --- 11.4 INTERPRETASI GRAFIK (6 Soal: 35–40) ---
+            {
+                id: 35, cat: '11.4', type: 'text',
+                title: 'Volume Awal Tangki (Ref: Ex 11.3 No. 10)',
+                prompt: 'Tangki air memiliki persamaan volume $y = 18 - 3x$ ($y$ liter, $x$ jam). Berapa liter isi air mula-mula saat $x = 0$?',
+                placeholder: '',
+                answers: ['18'],
+                explanation: 'Saat $x = 0$, $y = 18 - 3(0) = 18\\text{ liter}$.'
+            },
+            {
+                id: 36, cat: '11.4', type: 'text',
+                title: 'Laju Berkurangnya Air (Ref: Ex 11.3 No. 10e)',
+                prompt: 'Dari tangki $y = 18 - 3x$, berapa liter air yang berkurang setiap jamnya? (tulis angka positif)',
+                placeholder: '',
+                answers: ['3'],
+                explanation: 'Gradiennya $-3$, artinya volume air berkurang $3\\text{ liter}$ setiap jam.'
+            },
+            {
+                id: 37, cat: '11.4', type: 'text',
+                title: 'Kapan Tangki Kosong? (Ref: Ex 11.3 No. 10)',
+                prompt: 'Dari tangki $y = 18 - 3x$, setelah berapa jam tangki tersebut kosong ($y = 0$)?',
+                placeholder: '',
+                answers: ['6'],
+                explanation: '$0 = 18 - 3x \\implies 3x = 18 \\implies x = 6\\text{ jam}$.'
+            },
+            {
+                id: 38, cat: '11.4', type: 'text',
+                title: 'Biaya Tukang Ledeng (Ref: Ex 11.4)',
+                prompt: 'Tukang A memasang tarif $y = 5x + 20$ dan Tukang B memasang tarif $y = 8x + 10$ ($y$ dolar, $x$ jam). Siapakah yang lebih murah untuk pekerjaan $2$ jam? (jawab: <strong>A</strong> atau <strong>B</strong>)',
+                placeholder: '',
+                answers: ['b'],
+                explanation: 'Saat $x = 2$: Tukang A $= 5(2)+20 = \\$30$, Tukang B $= 8(2)+10 = \\$26$. Jadi <strong>B</strong> lebih murah.'
+            },
+            {
+                id: 39, cat: '11.4', type: 'text',
+                title: 'Pemakaian Bensin Truk & Mobil (Ref: Ex 11.4 No. 5)',
+                prompt: 'Truk awalnya berisi $40$ liter bensin dan turun menjadi $16$ liter setelah $3$ jam. Berapa liter bensin yang digunakan truk setiap jamnya?',
+                placeholder: '',
+                answers: ['8'],
+                explanation: 'Bensin terpakai $= 40 - 16 = 24$ liter dalam $3$ jam $\\implies \\frac{24}{3} = 8\\text{ liter/jam}$.'
+            },
+            {
+                id: 40, cat: '11.4', type: 'text',
+                title: 'Tinggi Dua Tanaman (Ref: Ex 11.4 No. 8)',
+                prompt: 'Tanaman X memiliki persamaan $y = 5x + 10$ dan Tanaman Y memiliki persamaan $y = 3x + 26$ ($y$ cm, $x$ minggu). Pada minggu ke berapa tinggi kedua tanaman sama?',
+                placeholder: '',
+                answers: ['8'],
+                explanation: '$5x + 10 = 3x + 26 \\implies 2x = 16 \\implies x = 8\\text{ minggu}$.'
+            }
+        ];
+
+        // ============================================================
+        // STATE & LOCALSTORAGE
+        // ============================================================
+        let currentFilter = 'all';
+        let currentIndex = 0; // index di dalam array filteredQuestions
+        const state = {};
+
+        function defaultQuestionState() {
+            return {
+                status: 'unanswered', // 'unanswered' | 'correct' | 'surrendered'
+                textVal: '',
+                tableVals: [],
+                selected: [] // array of "x,y" strings
+            };
+        }
+
+        function loadState() {
+            questions.forEach(q => {
+                state[q.id] = defaultQuestionState();
+            });
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const saved = JSON.parse(raw);
+                if (saved.state) {
+                    Object.keys(saved.state).forEach(id => {
+                        if (state[id]) {
+                            state[id] = {
+                                ...defaultQuestionState(),
+                                ...saved.state[id]
+                            };
+                        }
+                    });
+                }
+                if (typeof saved.currentIndex === 'number') currentIndex = saved.currentIndex;
+                if (saved.currentFilter) currentFilter = saved.currentFilter;
+            } catch (e) {
+                console.warn('Gagal memuat localStorage:', e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    state,
+                    currentIndex,
+                    currentFilter
+                }));
+                const ind = document.getElementById('save-indicator');
+                if (ind) {
+                    ind.textContent = '✓ Tersimpan otomatis';
+                }
+            } catch (e) {
+                console.warn('Gagal menyimpan localStorage:', e);
+            }
+        }
+
+        function getFilteredQuestions() {
+            return currentFilter === 'all' ? questions : questions.filter(q => q.cat === currentFilter);
+        }
+
+        function normalize(str) {
+            return String(str || '').trim().toLowerCase().replace(/\s+/g, '');
+        }
+
+        function renderMath() {
+            if (window.renderMathInElement) {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false }
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        function updateStats() {
+            let correct = 0;
+            let surrendered = 0;
+            questions.forEach(q => {
+                if (state[q.id].status === 'correct') correct++;
+                if (state[q.id].status === 'surrendered') surrendered++;
+            });
+            const done = correct + surrendered;
+            document.getElementById('stat-correct').textContent = `Benar: ${correct}`;
+            document.getElementById('stat-surrender').textContent = `Menyerah: ${surrendered}`;
+            document.getElementById('stat-progress').textContent = `Selesai: ${done} / ${questions.length}`;
+            document.getElementById('progress-bar').style.width = `${(done / questions.length) * 100}%`;
+        }
+
+        // ============================================================
+        // SVG KOORDINAT INTERAKTIF
+        // ============================================================
+        function buildCoordSVG(qId) {
+            const xMin = -3, xMax = 3, yMin = -4, yMax = 4;
+            const unit = 32;
+            const pad = 28;
+            const width = (xMax - xMin) * unit + pad * 2;
+            const height = (yMax - yMin) * unit + pad * 2;
+
+            const toX = x => pad + (x - xMin) * unit;
+            const toY = y => pad + (yMax - y) * unit;
+
+            const selectedSet = new Set(state[qId].selected || []);
+
+            let svg = `<svg viewBox="0 0 ${width} ${height}" class="w-full max-w-[290px] bg-slate-50 rounded-xl border border-slate-200 select-none">`;
+            for (let x = xMin; x <= xMax; x++) {
+                svg += `<line x1="${toX(x)}" y1="${pad}" x2="${toX(x)}" y2="${height - pad}" stroke="#cbd5e1" stroke-width="1"/>`;
+            }
+            for (let y = yMin; y <= yMax; y++) {
+                svg += `<line x1="${pad}" y1="${toY(y)}" x2="${width - pad}" y2="${toY(y)}" stroke="#cbd5e1" stroke-width="1"/>`;
+            }
+            svg += `<line x1="${pad}" y1="${toY(0)}" x2="${width - pad}" y2="${toY(0)}" stroke="#1e293b" stroke-width="2"/>`;
+            svg += `<line x1="${toX(0)}" y1="${pad}" x2="${toX(0)}" y2="${height - pad}" stroke="#1e293b" stroke-width="2"/>`;
+            for (let x = xMin; x <= xMax; x++) {
+                if (x !== 0) svg += `<text x="${toX(x)}" y="${toY(0) + 14}" font-size="9" text-anchor="middle" fill="#475569">${x}</text>`;
+            }
+            for (let y = yMin; y <= yMax; y++) {
+                if (y !== 0) svg += `<text x="${toX(0) - 9}" y="${toY(y) + 3}" font-size="9" text-anchor="end" fill="#475569">${y}</text>`;
+            }
+            svg += `<text x="${width - 14}" y="${toY(0) + 4}" font-size="10" font-weight="bold" fill="#0f172a">x</text>`;
+            svg += `<text x="${toX(0)}" y="16" font-size="10" font-weight="bold" text-anchor="middle" fill="#0f172a">y</text>`;
+
+            for (let x = xMin; x <= xMax; x++) {
+                for (let y = yMin; y <= yMax; y++) {
+                    const key = `${x},${y}`;
+                    const active = selectedSet.has(key);
+                    svg += `<circle id="dot-${qId}-${x}-${y}" cx="${toX(x)}" cy="${toY(y)}"
+                        r="${active ? 6.5 : 5}"
+                        fill="${active ? '#4f46e5' : '#94a3b8'}"
+                        fill-opacity="${active ? '1' : '0.35'}"
+                        class="coord-dot"
+                        onclick="togglePlotPoint(${qId}, ${x}, ${y}, '${key}')">
+                        <title>(${x}, ${y})</title>
+                    </circle>`;
+                }
+            }
+            svg += `</svg>`;
+            return svg;
+        }
+
+        function togglePlotPoint(qId, x, y, key) {
+            if (state[qId].status !== 'unanswered') return;
+            const list = state[qId].selected || [];
+            const idx = list.indexOf(key);
+            const dot = document.getElementById(`dot-${qId}-${x}-${y}`);
+            if (idx > -1) {
+                list.splice(idx, 1);
+                dot.setAttribute('fill', '#94a3b8');
+                dot.setAttribute('fill-opacity', '0.35');
+                dot.setAttribute('r', '5');
+            } else {
+                list.push(key);
+                dot.setAttribute('fill', '#4f46e5');
+                dot.setAttribute('fill-opacity', '1');
+                dot.setAttribute('r', '6.5');
+            }
+            state[qId].selected = list;
+            saveState();
+
+            const label = document.getElementById(`plot-info-${qId}`);
+            if (label) {
+                const text = list.map(k => `(${k.replace(',', ', ')})`).join(', ');
+                label.textContent = text ? `Titik dipilih (${list.length}): ${text}` : 'Belum ada titik yang dipilih.';
+            }
+        }
+
+        // ============================================================
+        // RENDER 1 SOAL AKTIF & PALET NOMOR
+        // ============================================================
+        function renderCurrentQuestion() {
+            const list = getFilteredQuestions();
+            if (currentIndex >= list.length) currentIndex = 0;
+            if (currentIndex < 0) currentIndex = 0;
+
+            const q = list[currentIndex];
+            const s = state[q.id];
+            const badgeColors = {
+                '11.1': 'bg-emerald-100 text-emerald-800',
+                '11.2': 'bg-sky-100 text-sky-800',
+                '11.3': 'bg-indigo-100 text-indigo-800',
+                '11.4': 'bg-amber-100 text-amber-800'
+            };
+
+            let inputHTML = '';
+            if (q.type === 'text') {
+                inputHTML = `
+                    <input id="input-${q.id}" type="text" value="${(s.textVal || '').replace(/"/g, '&quot;')}"
+                        oninput="state[${q.id}].textVal = this.value; saveState();"
+                        placeholder="${q.placeholder}"
+                        ${s.status !== 'unanswered' ? 'disabled' : ''}
+                        class="w-full sm:max-w-sm rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:bg-slate-100">
+                `;
+            } else if (q.type === 'table_plot') {
+                const headers = q.xValues.map(v => `<th class="border border-slate-300 p-2 bg-slate-100 font-bold">$${v}$</th>`).join('');
+                const inputs = q.xValues.map((v, i) => {
+                    const savedVal = (s.tableVals && s.tableVals[i]) ? s.tableVals[i] : '';
+                    return `
+                        <td class="border border-slate-300 p-1.5">
+                            <input id="table-${q.id}-${i}" type="text" value="${savedVal.replace(/"/g, '&quot;')}"
+                                oninput="if(!state[${q.id}].tableVals) state[${q.id}].tableVals=[]; state[${q.id}].tableVals[${i}]=this.value; saveState();"
+                                ${s.status !== 'unanswered' ? 'disabled' : ''}
+                                class="w-12 text-center rounded-lg border border-slate-300 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:bg-slate-100">
+                        </td>
+                    `;
+                }).join('');
+
+                const selText = (s.selected && s.selected.length)
+                    ? `Titik dipilih (${s.selected.length}): ${s.selected.map(k => `(${k.replace(',', ', ')})`).join(', ')}`
+                    : 'Belum ada titik yang dipilih.';
+
+                inputHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                        <div class="space-y-3">
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Langkah 1: Isi Tabel Nilai</p>
+                            <div class="overflow-x-auto">
+                                <table class="text-sm text-center border-collapse border border-slate-300">
+                                    <thead>
+                                        <tr>
+                                            <th class="border border-slate-300 p-2 bg-slate-100 font-bold">$x$</th>
+                                            ${headers}
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="border border-slate-300 p-2 bg-slate-50 font-bold">$y$</td>
+                                            ${inputs}
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p id="plot-info-${q.id}" class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs text-indigo-700 font-medium">
+                                ${selText}
+                            </p>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Langkah 2: Klik Titik di Grafik</p>
+                            ${buildCoordSVG(q.id)}
+                        </div>
+                    </div>
+                `;
+            }
+
+            const stage = document.getElementById('question-stage');
+            stage.innerHTML = `
+                <div id="card-${q.id}" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-lg bg-slate-900 text-white text-xs font-extrabold flex items-center justify-center">${q.id}</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badgeColors[q.cat]}">${q.cat}</span>
+                            <h3 class="text-sm sm:text-base font-bold text-slate-900">${q.title}</h3>
+                        </div>
+                        <span id="badge-${q.id}" class="text-xs font-bold hidden px-2.5 py-1 rounded-full"></span>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-800 leading-relaxed">${q.prompt}</p>
+                    <div>${inputHTML}</div>
+                    <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+                        <button id="btn-check-${q.id}" onclick="checkAnswer(${q.id})"
+                            class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-bold hover:bg-indigo-700 transition">
+                            Cek Jawaban
+                        </button>
+                        <button id="btn-surrender-${q.id}" onclick="surrender(${q.id})"
+                            class="px-5 py-2.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs sm:text-sm font-bold hover:bg-rose-100 transition">
+                            Menyerah (Lihat Jawaban)
+                        </button>
+                    </div>
+                    <div id="feedback-${q.id}" class="hidden text-xs sm:text-sm rounded-xl p-4 border"></div>
+                </div>
+            `;
+
+            if (s.status === 'correct') {
+                markCardDone(q.id, 'correct', `<strong>✅ Benar! Kerja bagus.</strong><br>${q.explanation}`);
+            } else if (s.status === 'surrendered') {
+                markCardDone(q.id, 'surrendered', `<strong>🏳️ Menyerah (Dianggap Salah).</strong><br><strong>Pembahasan:</strong> ${q.explanation}`);
+            }
+
+            // Update tombol Prev / Next
+            document.getElementById('btn-prev').disabled = currentIndex === 0;
+            document.getElementById('btn-next').disabled = currentIndex === list.length - 1;
+            document.getElementById('nav-counter').textContent = `Soal ${currentIndex + 1} dari ${list.length} (No. ${q.id})`;
+
+            renderPalette(list);
+            renderMath();
+        }
+
+        function renderPalette(list) {
+            const grid = document.getElementById('palette-grid');
+            grid.innerHTML = '';
+            list.forEach((q, idx) => {
+                const s = state[q.id];
+                let cls = 'bg-slate-100 text-slate-700 hover:bg-slate-200';
+                if (s.status === 'correct') cls = 'bg-emerald-500 text-white';
+                else if (s.status === 'surrendered') cls = 'bg-rose-500 text-white';
+
+                if (idx === currentIndex) cls += ' ring-2 ring-indigo-600 ring-offset-1';
+
+                const btn = document.createElement('button');
+                btn.textContent = q.id;
+                btn.className = `h-8 rounded-lg text-xs font-bold transition ${cls}`;
+                btn.onclick = () => {
+                    currentIndex = idx;
+                    saveState();
+                    renderCurrentQuestion();
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        function markCardDone(id, status, htmlMsg) {
+            const card = document.getElementById(`card-${id}`);
+            const badge = document.getElementById(`badge-${id}`);
+            const fb = document.getElementById(`feedback-${id}`);
+            const btnCheck = document.getElementById(`btn-check-${id}`);
+            const btnSurr = document.getElementById(`btn-surrender-${id}`);
+            if (!card) return;
+
+            btnCheck.disabled = true;
+            btnSurr.disabled = true;
+            btnCheck.classList.add('opacity-50', 'cursor-not-allowed');
+            btnSurr.classList.add('opacity-50', 'cursor-not-allowed');
+
+            fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-rose-50', 'border-rose-200', 'text-rose-900', 'bg-amber-50', 'border-amber-200', 'text-amber-900');
+            badge.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800');
+
+            if (status === 'correct') {
+                card.classList.add('border-emerald-300');
+                badge.textContent = '✓ Benar';
+                badge.classList.add('bg-emerald-100', 'text-emerald-800');
+                fb.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+            } else {
+                card.classList.add('border-rose-300');
+                badge.textContent = '✕ Salah / Menyerah';
+                badge.classList.add('bg-rose-100', 'text-rose-800');
+                fb.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-900');
+            }
+            fb.innerHTML = htmlMsg;
+            renderMath();
+        }
+
+        function showTryAgain(fb, msg) {
+            fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-rose-50', 'border-rose-200', 'text-rose-900');
+            fb.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-900');
+            fb.innerHTML = msg;
+        }
+
+        function checkAnswer(id) {
+            if (state[id].status !== 'unanswered') return;
+            const q = questions.find(item => item.id === id);
+            const fb = document.getElementById(`feedback-${id}`);
+            let isCorrect = false;
+
+            if (q.type === 'text') {
+                const val = normalize(document.getElementById(`input-${id}`).value);
+                if (!val) {
+                    showTryAgain(fb, '⚠️ Isi jawaban terlebih dahulu sebelum mengecek.');
+                    return;
+                }
+                isCorrect = q.answers.some(ans => normalize(ans) === val);
+            } else if (q.type === 'table_plot') {
+                let filledAll = true;
+                let tableOk = true;
+                q.answers.forEach((ans, idx) => {
+                    const val = normalize(document.getElementById(`table-${id}-${idx}`).value);
+                    if (!val) filledAll = false;
+                    if (val !== normalize(ans)) tableOk = false;
+                });
+                if (!filledAll) {
+                    showTryAgain(fb, '⚠️ Lengkapi semua kotak pada tabel nilai terlebih dahulu.');
+                    return;
+                }
+                const pts = state[id].selected || [];
+                if (pts.length < q.requiredCount) {
+                    showTryAgain(fb, `⚠️ Klik minimal <strong>${q.requiredCount} titik</strong> pada grafik terlebih dahulu (saat ini: ${pts.length}).`);
+                    return;
+                }
+                const plotOk = pts.every(k => {
+                    const [x, y] = k.split(',').map(Number);
+                    return q.checkFn(x, y);
+                });
+                isCorrect = tableOk && plotOk;
+            }
+
+            if (isCorrect) {
+                state[id].status = 'correct';
+                saveState();
+                markCardDone(id, 'correct', `<strong>✅ Benar! Kerja bagus.</strong><br>${q.explanation}`);
+                updateStats();
+                renderPalette(getFilteredQuestions());
+            } else {
+                showTryAgain(fb, '❌ <strong>Jawaban belum tepat.</strong> Periksa kembali isianmu (atau titik koordinat pada grafik) dan coba lagi, atau klik <em>Menyerah</em> untuk melihat pembahasan.');
+            }
+        }
+
+        function surrender(id) {
+            if (state[id].status !== 'unanswered') return;
+            const q = questions.find(item => item.id === id);
+            state[id].status = 'surrendered';
+            saveState();
+            markCardDone(id, 'surrendered', `<strong>🏳️ Menyerah (Dianggap Salah).</strong><br><strong>Pembahasan:</strong> ${q.explanation}`);
+            updateStats();
+            renderPalette(getFilteredQuestions());
+        }
+
+        function navigate(step) {
+            const list = getFilteredQuestions();
+            const next = currentIndex + step;
+            if (next >= 0 && next < list.length) {
+                currentIndex = next;
+                saveState();
+                renderCurrentQuestion();
+            }
+        }
+
+        function setFilter(cat) {
+            currentFilter = cat;
+            currentIndex = 0;
+            saveState();
+            updateFilterButtons();
+            renderCurrentQuestion();
+        }
+
+        function updateFilterButtons() {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === currentFilter) {
+                    btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition';
+                } else {
+                    btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+                }
+            });
+        }
+
+        function resetAll() {
+            localStorage.removeItem(STORAGE_KEY);
+            questions.forEach(q => {
+                state[q.id] = defaultQuestionState();
+            });
+            currentFilter = 'all';
+            currentIndex = 0;
+            updateFilterButtons();
+            updateStats();
+            renderCurrentQuestion();
+        }
+
+        // Inisialisasi
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            updateFilterButtons();
+            updateStats();
+            renderCurrentQuestion();
+        });
+    </script>
+</body>
+</html>
